@@ -1,52 +1,105 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    UnmannedAerialVehicleTMSFlightMessage: 
-      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMSFlightMessage/model.yaml#/UnmannedAerialVehicleTMSFlightMessage"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMSFlightMessage/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic UAV UTM Flight Message, which contains a Global UTM Association protocol message. This entity is primarily associated with the control and management of Unmanned Aerial Vehicles. Each UnmannedAerialVehicleTMSFlightMessage instance is related to a specific UAV instance.
   title: UnmannedAerialVehicleTMSFlightMessage
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - UnmannedAerialVehicleTMSFlightMessage
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMSFlightMessage/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMSFlightMessage/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic UAV UTM Flight Message, which contains a Global UTM Association protocol message. This entity is primarily associated with the control and management of Unmanned Aerial Vehicles. Each UnmannedAerialVehicleTMSFlightMessage instance is related to a specific UAV instance.
+  version: 0.0.1
+externalDocs:
+  description: UnmannedAerialVehicleTMSFlightMessage data model
+  url: https://github.com/smart-data-models/dataModel.UnmannedAerialVehicle/tree/master/UnmannedAerialVehicleTMSFlightMessage
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getUnmannedAerialVehicleTMSFlightMessageEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - UnmannedAerialVehicleTMSFlightMessage
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/UnmannedAerialVehicleTMSFlightMessage'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMSFlightMessage/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UAVUTMFlightMessage:4de63bda-592c-11e8-a603-234826e9b9fe
+                    type: UnmannedAerialVehicleTMSFlightMessage
+                    source: https://source.example.com
+                    dataProvider: https://provider.example.com
+                    unmannedAerialVehicle: urn:ngsi-ld:UAV:23821045-33d4-46ec-b777-98f461bf4856
+                    observedAt: '2016-08-23T10:18:16Z'
+                    originatedByUnmannedAutonomousVehicle: false
+                    originator: urn:ngsi-ld:UAV:29935bbe-5922-11e8-9742-93bfb84686ec
+                    flightMessage:
+                      flightId: 3ce68ac8-5932-11e8-9a8d-ef74eb0fb0a2
+                      sequenceNumber: 0
+                      flightDeclaration: {}
+                      version: 1.0.0
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMSFlightMessage/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UAVUTMFlightMessage:4de63bda-592c-11e8-a603-234826e9b9fe
+                    type: UnmannedAerialVehicleTMSFlightMessage
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    unmannedAerialVehicle:
+                      type: Relationship
+                      object: urn:ngsi-ld:UAV:23821045-33d4-46ec-b777-98f461bf4856
+                    observedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-23T10:18:16Z'
+                    originatedByUnmannedAutonomousVehicle:
+                      type: Property
+                      value: false
+                    originator:
+                      type: Relationship
+                      object: urn:ngsi-ld:UAV:29935bbe-5922-11e8-9742-93bfb84686ec
+                    flightMessage:
+                      type: Property
+                      value:
+                        flightId: 3ce68ac8-5932-11e8-9a8d-ef74eb0fb0a2
+                        sequenceNumber: 0
+                        flightDeclaration: {}
+                        version: 1.0.0
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/context.jsonld
+components:
+  schemas:
+    UnmannedAerialVehicleTMSFlightMessage:
+      $ref: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMSFlightMessage/model.yaml#/UnmannedAerialVehicleTMSFlightMessage

@@ -1,52 +1,111 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    UnmannedAerialVehicleTMS: 
-      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMS/model.yaml#/UnmannedAerialVehicleTMS"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMS/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonized description of a specific Unmanned Aerial Vehicle (UAV) Traffic Management Software Application that is designed to listen to and monitor the information transmitted by UAV’s, typically this software application would be operated at a ground station. This entity is primarily associated with UAV command and control applications.
   title: UnmannedAerialVehicleTMS
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - UnmannedAerialVehicleTMS
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMS/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMS/examples/example-normalized.jsonld"
+  description: This entity contains a harmonized description of a specific Unmanned Aerial Vehicle (UAV) Traffic Management Software Application that is designed to listen to and monitor the information transmitted by UAV’s, typically this software application would be operated at a ground station. This entity is primarily associated with UAV command and control applications.
+  version: 0.0.1
+externalDocs:
+  description: UnmannedAerialVehicleTMS data model
+  url: https://github.com/smart-data-models/dataModel.UnmannedAerialVehicle/tree/master/UnmannedAerialVehicleTMS
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getUnmannedAerialVehicleTMSEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - UnmannedAerialVehicleTMS
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/UnmannedAerialVehicleTMS'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMS/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UAVTMS:e0ad01b2-592a-11e8-bf93-cf2039a6c0cf
+                    type: UnmannedAerialVehicleTMS
+                    source: https://source.example.com
+                    dataProvider: https://provider.example.com
+                    name: PowerTMS
+                    softwareApplication:
+                      '@type': https://schema.org/SoftwareApplication
+                      operatingSystem: Linux
+                      softwareVersion: '8.3'
+                      applicationCategory: Guidance
+                    operationalInstance: http://example.com/uavtms
+                    owner:
+                    - urn:ngsi-ld:Person:bd710472-592b-11e8-852c-6fd149eae28a
+                    - urn:ngsi-ld:Organization:c5d75a1c-592b-11e8-8a09-3bd13644426b
+                    operator:
+                    - urn:ngsi-ld:Person:bd710472-592b-11e8-852c-6fd149eae28a
+                    - urn:ngsi-ld:Person:cbec3f1c-592b-11e8-943c-57802974f852
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMS/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UAVTMS:e0ad01b2-592a-11e8-bf93-cf2039a6c0cf
+                    type: UnmannedAerialVehicleTMS
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    name:
+                      type: Property
+                      value: PowerTMS
+                    softwareApplication:
+                      type: Property
+                      value:
+                        '@type': https://schema.org/SoftwareApplication
+                        operatingSystem: Linux
+                        softwareVersion: '8.3'
+                        applicationCategory: Guidance
+                    operationalInstance:
+                      type: Property
+                      value: http://example.com/uavtms
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Person:bd710472-592b-11e8-852c-6fd149eae28a
+                      - urn:ngsi-ld:Organization:c5d75a1c-592b-11e8-8a09-3bd13644426b
+                    operator:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Person:bd710472-592b-11e8-852c-6fd149eae28a
+                      - urn:ngsi-ld:Person:cbec3f1c-592b-11e8-943c-57802974f852
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/context.jsonld
+components:
+  schemas:
+    UnmannedAerialVehicleTMS:
+      $ref: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleTMS/model.yaml#/UnmannedAerialVehicleTMS
