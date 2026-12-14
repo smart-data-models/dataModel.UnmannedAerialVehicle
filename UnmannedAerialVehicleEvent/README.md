@@ -9,7 +9,7 @@ The UAVEvent records the incursion of a specific UAV into or near protected airs
 This data model comes from the original project GSMA IoT project, https://www.gsma.com/iot/iot-big-data/.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleEvent/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleEvent/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.UnmannedAerialVehicle/blob/master/UnmannedAerialVehicleEvent/doc/spec.md)
 

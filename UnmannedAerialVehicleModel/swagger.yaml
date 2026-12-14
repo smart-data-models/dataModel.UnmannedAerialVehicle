@@ -1,52 +1,139 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    UnmannedAerialVehicleModel: 
-      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleModel/model.yaml#/UnmannedAerialVehicleModel"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleModel/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic Unmanned Ariel Vehicle (UAV) model and is applicable to UAV command and control and related UAV transport applications.
   title: UnmannedAerialVehicleModel
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - UnmannedAerialVehicleModel
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleModel/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleModel/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic Unmanned Ariel Vehicle (UAV) model and is applicable to UAV command and control and related UAV transport applications.
+  version: 0.0.2
+externalDocs:
+  description: UnmannedAerialVehicleModel data model
+  url: https://github.com/smart-data-models/dataModel.UnmannedAerialVehicle/tree/master/UnmannedAerialVehicleModel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getUnmannedAerialVehicleModelEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - UnmannedAerialVehicleModel
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/UnmannedAerialVehicleModel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleModel/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UAVModel:6f4439d2-5925-11e8-a0ef-53719253dbbd
+                    type: UnmannedAerialVehicleModel
+                    source: https://source.example.com
+                    dataProvider: https://provider.example.com
+                    model: ACME Recon
+                    documentation: http://example.com/products-services/aircraft/the-recon.html
+                    description: The Recon was constructed and designed to offer a clear payload view, with the motor and propeller system aft of the payload. It is smaller and more versatile than many drones, yet robust enough for harsh environment operations. The wingspan is 2.3 meters. An affordable, versatile, and flexible drone for a multitude of uses.
+                    manufacturerName: ACME UAVs
+                    brandName: Airv
+                    categoryUAV: aerialPhotography
+                    rotors: 4
+                    fuelType: gasoline
+                    maxFlightTime: 100
+                    maxFlightAltitude: 1000
+                    maxGroundVelocity: 100
+                    minWeight: 1
+                    minUnladenWeight: 1.5
+                    maxLoad: 0.8
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleModel/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UAVModel:6f4439d2-5925-11e8-a0ef-53719253dbbd
+                    type: UnmannedAerialVehicleModel
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    model:
+                      type: Property
+                      value: ACME Recon
+                    documentation:
+                      type: Property
+                      value:
+                        '@value': http://example.com/products-services/aircraft/the-recon.html
+                        '@type': https://schema.org/url
+                    description:
+                      type: Property
+                      value: The Recon was constructed and designed to offer a clear payload view, with the motor and propeller system aft of the payload. It is smaller and more versatile than many drones, yet robust enough for harsh environment operations. The wingspan is 2.3 meters. An affordable, versatile, and flexible drone for a multitude of uses.
+                    manufacturerName:
+                      type: Property
+                      value: ACME UAVs
+                    brandName:
+                      type: Property
+                      value: Airv
+                    categoryUAV:
+                      type: Property
+                      value: aerialPhotography
+                    rotors:
+                      type: Property
+                      value: 4
+                    fuelType:
+                      type: Property
+                      value: gasoline
+                    maxFlightTime:
+                      type: Property
+                      value: 100
+                      unitCode: HUR
+                    maxFlightAltitude:
+                      type: Property
+                      value: 1000
+                      unitCode: MTR
+                    maxGroundVelocity:
+                      type: Property
+                      value: 100
+                      unitCode: MTS
+                    minWeight:
+                      type: Property
+                      value: 1
+                      unitCode: KGM
+                    minUnladenWeight:
+                      type: Property
+                      value: 1.5
+                      unitCode: KGM
+                    maxLoad:
+                      type: Property
+                      value: 0.8
+                      unitCode: KGM
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/context.jsonld
+components:
+  schemas:
+    UnmannedAerialVehicleModel:
+      $ref: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleModel/model.yaml#/UnmannedAerialVehicleModel

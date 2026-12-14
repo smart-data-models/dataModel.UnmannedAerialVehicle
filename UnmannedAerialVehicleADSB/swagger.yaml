@@ -1,52 +1,96 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    UnmannedAerialVehicleADSB: 
-      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleADSB/model.yaml#/UnmannedAerialVehicleADSB"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleADSB/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic UnmannedAerialVehicle (UAV) Automatic Dependent Surveillance–Broadcast. This entity is primarily associated with the control and management of Unmanned Aerial Vehicles. Each UAVADSB instance will be related to a specific UAV instance.
   title: UnmannedAerialVehicleADSB
-  version: "0.1.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - UnmannedAerialVehicleADSB
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleADSB/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleADSB/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic UnmannedAerialVehicle (UAV) Automatic Dependent Surveillance–Broadcast. This entity is primarily associated with the control and management of Unmanned Aerial Vehicles. Each UAVADSB instance will be related to a specific UAV instance.
+  version: 0.1.1
+externalDocs:
+  description: UnmannedAerialVehicleADSB data model
+  url: https://github.com/smart-data-models/dataModel.UnmannedAerialVehicle/tree/master/UnmannedAerialVehicleADSB
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getUnmannedAerialVehicleADSBEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - UnmannedAerialVehicleADSB
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/UnmannedAerialVehicleADSB'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleADSB/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UAVADSB:1fa179a6-b507-4857-ad72-eb5513ef05c8
+                    type: UnmannedAerialVehicleADSB
+                    source: https://source.example.com
+                    dataProvider: https://provider.example.com
+                    unmannedAerialVehicle: urn:ngsi-ld:UAV:23821045-33d4-46ec-b777-98f461bf4856
+                    originatedByUnmannedAerialVehicle: false
+                    originator: urn:ngsi-ld:UAV:29935bbe-5922-11e8-9742-93bfb84686ec
+                    UnmannedAerialVehicleADSBroadcast: 8D4840D6202CC371C32CE0576098
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UnmannedAerialVehicle/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleADSB/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UAVADSB:1fa179a6-b507-4857-ad72-eb5513ef05c8
+                    type: UnmannedAerialVehicleADSB
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    unmannedAerialVehicle:
+                      type: Relationship
+                      object: urn:ngsi-ld:UAV:23821045-33d4-46ec-b777-98f461bf4856
+                    observedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-23T10:18:16Z'
+                    originatedByUnmannedAerialVehicle:
+                      type: Property
+                      value: false
+                    originator:
+                      type: Relationship
+                      object: urn:ngsi-ld:UAV:29935bbe-5922-11e8-9742-93bfb84686ec
+                    UnmannedAerialVehicleADSBroadcast:
+                      type: Property
+                      value: 8D4840D6202CC371C32CE0576098
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.UnmannedAerialVehicle/master/context.jsonld
+components:
+  schemas:
+    UnmannedAerialVehicleADSB:
+      $ref: https://smart-data-models.github.io/dataModel.UnmannedAerialVehicle/UnmannedAerialVehicleADSB/model.yaml#/UnmannedAerialVehicleADSB
